@@ -118,7 +118,7 @@ Invoke-WebRequest -Uri https://github.com/plantuml/plantuml/releases/download/v1
 Команды сохраняют `curl.png`, `jq.png` и `zlib.png` в папке `output/`. Рядом
 записывается исходник диаграммы `*.puml`. При `ascii_tree = true`
 в терминале также выводится дерево с отметками циклов и общих зависимостей.
-Для локального графа без сети запустите ` .\run.bat examples/test.toml`.
+Для локального графа без сети запустите `.\run.bat examples/test.toml`.
 
 ## Функции
 
