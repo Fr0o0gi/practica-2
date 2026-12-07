@@ -7,6 +7,8 @@ from urllib.parse import urlsplit
 
 PACKAGE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9+_.-]*")
 TEST_NAME = re.compile(r"[A-Z]")
+MIN_VALID_PORT = 1
+MIN_DEPTH = 0
 
 
 @dataclass(frozen=True)
@@ -38,7 +40,8 @@ def validate_url(value):
         raise ValueError("repository: некорректный URL") from error
     if url.scheme not in ("http", "https") or not url.hostname:
         raise ValueError("repository: нужен URL http:// или https://")
-    if port == 0 or url.username is not None or url.query or url.fragment:
+    if (port is not None and port < MIN_VALID_PORT
+            or url.username is not None or url.query or url.fragment):
         raise ValueError("repository: укажите обычный URL индекса без входа")
     if any(char.isspace() for char in value):
         raise ValueError("repository: пробелы в URL недопустимы")
@@ -70,6 +73,6 @@ def load_config(path):
     if output.suffix.lower() != ".png" or output.is_dir():
         raise ValueError("output: нужен путь к файлу .png")
     max_depth = require(values, "max_depth", int)
-    if max_depth < 0:
+    if max_depth < MIN_DEPTH:
         raise ValueError("max_depth: нужна глубина от нуля")
     return Config(package, repository, test_mode, output, ascii_tree, max_depth)

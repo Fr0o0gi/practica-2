@@ -2,10 +2,9 @@ name: Compare with Alpine apk
 
 on:
   push:
-    branches: [codex/variant23]
-    paths:
-      - .github/workflows/apk-reference.yml
-      - scripts/apk-reference.sh
+    branches: [main, codex/variant23]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
